@@ -1,0 +1,11 @@
+# --- Внутрішні робочі файли — НЕ публікувати ---
+CLAUDE.md
+business-context.md
+about_company.txt
+
+# --- Інструменти / система ---
+.vercel/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

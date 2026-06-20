@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zontkov — Парасольки для всієї родини</title>
+<meta name="description" content="Жіночі, чоловічі, підліткові та дитячі парасольки. Доставка по всій Україні. Швидка онлайн-оплата.">
+<meta name="theme-color" content="#EFC9A8">
+
+<!-- ============================================================= -->
+<!--  ЩО ЗАМІНИТИ (один раз):                                       -->
+<!--  1) avatar.jpg  — твоє фото для аватарки (поклади поруч).     -->
+<!--  2) og-image.jpg — картинка для прев'ю при репості (1200x630).-->
+<!--  3) Усі посилання — у блоці <script> нижче, об'єкт LINKS.     -->
+<!--     (оплата, Instagram, TikTok, кнопки каталогу).             -->
+<!--  Viber/телефон уже вписані: +38 (067) 732-11-63.             -->
+<!-- ============================================================= -->
+
+<!-- OG / соцпрев'ю -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zontkov — Парасольки для всієї родини">
+<meta property="og:description" content="Жіночі, чоловічі, підліткові та дитячі парасольки. Доставка по всій Україні.">
+<meta property="og:image" content="og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 15a12 12 0 0 1 24 0c-3-1.5-5 0-6 .8-1-.8-3-1.6-6-1.6s-5 .8-6 1.6C7 15 5 13.5 4 15Z' fill='%23D4572E'/><path d='M16 4v11m0 0v9a3 3 0 0 0 6 0' stroke='%2336261D' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF4E9;
+  --paper-2:#FFFCF6;
+  --bg-1:#F7E6D3;
+  --bg-2:#EFC9A8;
+  --bg-3:#E6B894;
+  --ink:#36261D;
+  --ink-soft:#7A6453;
+  --line:rgba(54,38,29,.12);
+  --accent:#D4572E;
+  --accent-deep:#B0421E;
+  --petrol:#21474B;
+  --petrol-2:#15363a;
+  --gold:#E6C16A;
+  --cream:#FFF8EE;
+  --radius:20px;
+  --shadow:0 14px 34px -20px rgba(54,30,15,.5), 0 4px 10px -8px rgba(54,30,15,.4);
+  --shadow-lg:0 24px 50px -24px rgba(54,30,15,.55);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Manrope",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% -10%, #FBEAD7 0%, transparent 55%),
+    linear-gradient(168deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.55;
+  padding-bottom:86px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+
+/* ---------- atmosphere ---------- */
+.rain{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.rain span{
+  position:absolute;top:0;width:1.4px;border-radius:2px;
+  background:linear-gradient(transparent,rgba(255,255,255,.85));
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-22vh) rotate(13deg)}
+  to{transform:translateY(122vh) rotate(13deg)}
+}
+.grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- layout ---------- */
+.wrap{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 18px 40px}
+.kicker{
+  font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent-deep);margin:0 0 12px;display:flex;align-items:center;gap:8px;
+}
+.kicker.center{justify-content:center}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+
+/* ---------- hint ribbon ---------- */
+.hint{
+  position:relative;z-index:2;max-width:560px;margin:14px auto 0;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(33,71,75,.95);color:#F4E9DA;
+  border-radius:16px;padding:11px 14px;font-size:.82rem;font-weight:500;
+  box-shadow:var(--shadow);
+}
+.hint b{color:var(--gold);font-weight:700}
+.hint__ico{flex:0 0 auto;font-size:1.1rem;line-height:1}
+.hint__x{
+  margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:0;
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem;cursor:pointer;line-height:1;
+}
+.hint__x:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:30px 0 8px}
+.avatar{
+  width:128px;height:128px;margin:0 auto 18px;border-radius:50%;position:relative;
+  padding:5px;background:conic-gradient(from 200deg,var(--accent),var(--gold),var(--accent));
+  box-shadow:var(--shadow-lg);
+}
+.avatar::after{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1.5px dashed rgba(54,38,29,.22);
+}
+.avatar__inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--cream);position:relative}
+.avatar__img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar__svg{width:100%;height:100%;display:none}
+.brand{
+  font-family:"Playfair Display",serif;font-weight:800;
+  font-size:clamp(2.5rem,11vw,3.5rem);line-height:1;letter-spacing:.01em;margin:0 0 6px;
+}
+.brand .dot{color:var(--accent)}
+.tagline{font-size:1.02rem;color:var(--ink-soft);font-weight:500;margin:0 auto 4px;max-width:30ch}
+.subline{font-size:.8rem;letter-spacing:.04em;color:var(--ink-soft);opacity:.85;margin:0}
+.socials{display:flex;justify-content:center;gap:12px;margin:18px 0 4px}
+.s-ico{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-2);border:1px solid var(--line);color:var(--ink);
+  box-shadow:var(--shadow);transition:transform .25s,background .25s,color .25s,border-color .25s;
+}
+.s-ico svg{width:21px;height:21px}
+.s-ico:hover{transform:translateY(-3px);background:var(--accent);color:#fff;border-color:transparent}
+
+/* ---------- scallop divider ---------- */
+.scallop{
+  height:16px;margin:24px 0 6px;
+  background:radial-gradient(circle at 11px 16px, var(--accent) 0 7px, transparent 7.5px) 0 0/22px 16px repeat-x;
+  opacity:.5;
+}
+
+/* ---------- blocks ---------- */
+.block{margin-top:26px}
+
+/* primary pay CTA */
+.pay{
+  display:block;border-radius:var(--radius);padding:18px 20px;color:var(--cream);
+  background:linear-gradient(135deg,#E16236,var(--accent) 55%,var(--accent-deep));
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.pay::before{
+  content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);animation:sheen 5s ease-in-out infinite;
+}
+@keyframes sheen{0%,72%{left:-60%}88%,100%{left:130%}}
+.pay:hover{transform:translateY(-3px);box-shadow:0 30px 60px -26px rgba(140,40,10,.7)}
+.pay__cards{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.chip{
+  background:#fff;color:#23211f;border-radius:8px;height:28px;padding:0 9px;display:flex;align-items:center;gap:5px;
+  font-size:.72rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 10px -6px rgba(0,0,0,.4);
+}
+.chip svg{height:15px;width:auto;display:block}
+.chip.visa{color:#1A1F71;font-style:italic;letter-spacing:.06em}
+.chip.gp{color:#3c4043}
+.chip.gp b{color:#4285F4}
+.pay__row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pay__t{font-family:"Playfair Display",serif;font-size:1.5rem;font-weight:700;line-height:1.1}
+.pay__s{font-size:.78rem;opacity:.92;font-weight:500;margin-top:2px}
+.pay__arrow{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;transition:transform .25s,background .25s}
+.pay:hover .pay__arrow{transform:translateX(4px);background:rgba(255,255,255,.3)}
+
+/* viber */
+.viber{
+  display:flex;align-items:center;gap:14px;margin-top:14px;padding:15px 18px;border-radius:var(--radius);
+  background:var(--paper-2);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.viber:hover{transform:translateY(-2px);border-color:rgba(127,72,170,.5);box-shadow:var(--shadow-lg)}
+.viber__ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:#7360F2;display:grid;place-items:center}
+.viber__ic svg{width:24px;height:24px;color:#fff}
+.viber__l{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);font-weight:700}
+.viber__n{font-family:"Manrope",sans-serif;font-size:1.22rem;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+
+/* generic link buttons (social) */
+.lnk{
+  display:flex;align-items:center;gap:14px;margin-top:12px;padding:15px 18px;border-radius:var(--radius);
+  background:var(--paper-2);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.lnk:hover{transform:translateY(-2px);border-color:rgba(212,87,46,.45);box-shadow:var(--shadow-lg)}
+.lnk__ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.lnk__ic svg{width:22px;height:22px}
+.ic-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4)}
+.ic-tt{background:#111}
+.lnk__t{font-weight:700;font-size:1.02rem}
+.lnk__h{font-size:.8rem;color:var(--ink-soft)}
+.lnk__arrow{margin-left:auto;color:var(--ink-soft);transition:transform .25s,color .25s}
+.lnk:hover .lnk__arrow{transform:translate(3px,-3px);color:var(--accent)}
+
+/* ---------- catalog ---------- */
+.catalog{margin-top:40px}
+.catalog__head{text-align:center;margin-bottom:6px}
+.catalog__title{font-family:"Playfair Display",serif;font-size:clamp(1.7rem,6vw,2.2rem);font-weight:700;margin:6px 0 0}
+.catalog__title i{color:var(--accent)}
+.cat{margin-top:30px}
+.cat__title{
+  display:flex;align-items:center;gap:14px;justify-content:center;
+  font-family:"Playfair Display",serif;font-size:1.32rem;font-weight:700;margin:0 0 14px;color:var(--ink);
+}
+.cat__title .ico{color:var(--accent);font-size:1.05em}
+.cat__title .rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.type{
+  position:relative;display:flex;flex-direction:column;justify-content:center;min-height:78px;
+  padding:14px 15px;border-radius:16px;background:var(--paper);border:1px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s,background .22s;
+}
+.type:hover{transform:translateY(-3px);background:var(--paper-2);border-color:rgba(212,87,46,.45);box-shadow:var(--shadow-lg)}
+.type b{font-weight:700;font-size:.98rem;line-height:1.25}
+.type span{font-size:.72rem;color:var(--ink-soft);margin-top:3px}
+.type .go{position:absolute;top:11px;right:12px;color:var(--ink-soft);opacity:.5;transition:transform .22s,color .22s,opacity .22s}
+.type:hover .go{transform:translate(2px,-2px);color:var(--accent);opacity:1}
+
+.president{
+  display:flex;align-items:center;gap:16px;margin-top:14px;padding:20px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-2));color:var(--cream);
+  box-shadow:var(--shadow-lg);border:1px solid rgba(230,193,106,.3);position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.president:hover{transform:translateY(-3px)}
+.president .crown{flex:0 0 auto;color:var(--gold)}
+.president .crown svg{width:34px;height:34px}
+.president b{font-family:"Playfair Display",serif;font-size:1.4rem;font-weight:700;display:block}
+.president span{font-size:.8rem;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.president .go{margin-left:auto;color:var(--gold)}
+
+/* ---------- accordions ---------- */
+.acc{
+  margin-top:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.acc[open]{box-shadow:var(--shadow-lg)}
+.acc>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:17px 18px;
+  font-weight:700;font-size:1.02rem;
+}
+.acc>summary::-webkit-details-marker{display:none}
+.acc__ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--bg-1);display:grid;place-items:center;color:var(--accent-deep)}
+.acc__ic svg{width:18px;height:18px}
+.acc__chev{margin-left:auto;transition:transform .3s;color:var(--ink-soft)}
+.acc[open] .acc__chev{transform:rotate(180deg)}
+.acc__body{padding:2px 18px 20px;font-size:.92rem;color:#4a382d;animation:slide .35s ease}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc__body h4{font-family:"Playfair Display",serif;font-size:1.05rem;margin:16px 0 8px;color:var(--ink)}
+.acc__body p{margin:8px 0}
+.acc__body ul{margin:8px 0;padding-left:0;list-style:none}
+.acc__body li{position:relative;padding-left:22px;margin:6px 0}
+.acc__body li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.note{font-size:.82rem;color:var(--ink-soft);background:var(--bg-1);border-radius:12px;padding:10px 13px;margin-top:10px}
+.ok::before{content:"✓ " !important;background:transparent !important;left:0 !important;top:0 !important;color:#2f8f5b;font-weight:800}
+.no{font-weight:600;color:var(--accent-deep)}
+
+/* receipt */
+.receipt{background:var(--bg-1);border-radius:14px;padding:14px;margin-top:4px}
+.r-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(54,38,29,.18)}
+.r-row:last-child{border-bottom:0}
+.r-k{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:700}
+.r-v{font-weight:700;text-align:right}
+.r-v.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:.86rem;word-break:break-all;font-weight:600}
+.copy{
+  margin-top:6px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:var(--paper-2);border-radius:9px;padding:5px 10px;font:inherit;font-size:.76rem;font-weight:700;
+  color:var(--accent-deep);cursor:pointer;transition:background .2s,transform .15s;
+}
+.copy:hover{background:#fff}
+.copy:active{transform:scale(.96)}
+.copy svg{width:14px;height:14px}
+
+/* ---------- footer ---------- */
+.footer{text-align:center;margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+.footer .brand{font-size:1.8rem;margin-bottom:6px}
+.footer p{font-size:.8rem;color:var(--ink-soft);margin:4px 0}
+
+/* ---------- sticky dock ---------- */
+.dock{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;
+  display:flex;gap:8px;width:min(540px,calc(100% - 28px));
+  background:rgba(255,252,246,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:18px;padding:7px;box-shadow:var(--shadow-lg);
+}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;font-weight:700;font-size:.92rem;transition:transform .15s}
+.dock a:active{transform:scale(.97)}
+.dock .d-pay{background:var(--accent);color:#fff}
+.dock .d-vib{background:var(--petrol);color:#fff}
+.dock svg{width:18px;height:18px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:40;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.86rem;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+@media (max-width:380px){
+  .pay__t{font-size:1.3rem}
+  .grid2{gap:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rain,.pay::before{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rain" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- підказка: відкрити в браузері (для коректної оплати з in-app браузера) -->
+<div class="hint" id="hint">
+  <span class="hint__ico">🌐</span>
+  <span>Для оплати: натисни <b>«⋯»</b> вгорі праворуч → <b>«Відкрити в браузері»</b>.</span>
+  <button class="hint__x" id="hintX" aria-label="Закрити">×</button>
+</div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="avatar reveal">
+      <div class="avatar__inner">
+        <!-- Заміни avatar.jpg на своє фото. Якщо файлу нема — показується намальована парасолька. -->
+        <img class="avatar__img" src="avatar.jpg" alt="Zontkov"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="avatar__svg" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M14 60 Q60 4 106 60 Q96 70 86 60 Q76 70 66 60 Q56 70 46 60 Q36 70 26 60 Q20 64 14 60 Z" fill="#D4572E"/>
+          <path d="M60 8 V60 M32 56 Q60 36 60 8 M88 56 Q60 36 60 8" stroke="#B0421E" stroke-width="1.4" fill="none" opacity=".55"/>
+          <circle cx="60" cy="8" r="3.4" fill="#36261D"/>
+          <rect x="58.4" y="60" width="3.2" height="34" rx="1.4" fill="#36261D"/>
+          <path d="M61.6 94 q0 11 -10 11 q-8.5 0 -8.5 -8.5" stroke="#36261D" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="brand reveal">Zontkov<span class="dot">.</span></h1>
+    <p class="tagline reveal">Парасольки для всієї родини</p>
+    <p class="subline reveal">Жіночі · Чоловічі · Підліткові · Дитячі</p>
+    <nav class="socials reveal" aria-label="Соцмережі">
+      <a class="s-ico" data-link="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="s-ico" data-link="tt" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v2.6c-1.4.1-2.7-.3-3.9-1v5.9c0 3.4-2.6 5.7-5.8 5.4-2.7-.2-4.7-2.5-4.6-5.2.1-2.6 2.3-4.7 4.9-4.6.3 0 .6 0 .9.1v2.8c-.3-.1-.6-.2-1-.2-1.2 0-2.1 1-2 2.2 0 1.1 1 2 2.1 2 1.2 0 2.1-.9 2.1-2.1V3h3.5Z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="scallop reveal" aria-hidden="true"></div>
+
+  <!-- ШВИДКА ОПЛАТА -->
+  <section class="block reveal">
+    <p class="kicker center">👇 Для швидкої оплати — тисни тут</p>
+    <a class="pay" data-link="pay" href="#" target="_blank" rel="noopener">
+      <div class="pay__cards">
+        <span class="chip visa">VISA</span>
+        <span class="chip">
+          <svg viewBox="0 0 32 20"><circle cx="12" cy="10" r="9" fill="#EB001B"/><circle cx="20" cy="10" r="9" fill="#F79E1B"/><path d="M16 3a9 9 0 0 0 0 14 9 9 0 0 0 0-14Z" fill="#FF5F00"/></svg>
+          Mastercard
+        </span>
+        <span class="chip">Apple&nbsp;Pay</span>
+        <span class="chip gp"><b>G</b>&nbsp;Pay</span>
+      </div>
+      <div class="pay__row">
+        <div>
+          <div class="pay__t">Миттєва оплата</div>
+          <div class="pay__s">Картка · Apple Pay · Google Pay</div>
+        </div>
+        <span class="pay__arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- VIBER -->
+  <a class="viber reveal" href="viber://chat?number=%2B380677321163">
+    <span class="viber__ic">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.8 2 3 5.3 3 9.8c0 2 .9 3.9 2.5 5.3l-.8 3.6 3.6-1.3c1.1.4 2.4.6 3.7.6 5.2 0 9-3.3 9-7.8S17.2 2 12 2Zm0 13.9c-1.2 0-2.3-.2-3.3-.6l-.5-.2-2 .7.4-1.9-.4-.4C5 12 4.4 10.9 4.4 9.8c0-3.5 3.2-6.4 7.6-6.4s7.6 2.9 7.6 6.4-3.2 6.1-7.6 6.1Zm3.9-4.5c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.6.7c-.1.1-.2.2-.4.1-.6-.2-1.2-.5-1.8-1.2-.2-.3 0-.4.1-.6l.3-.4c.1-.1.1-.2 0-.4l-.6-1.4c-.1-.3-.3-.3-.4-.3h-.4c-.1 0-.4.1-.5.3-.5.5-.6 1.1-.4 1.8.3.9.9 1.6 1.6 2.2.9.8 1.9 1.2 2.9 1.3.6.1 1.1-.1 1.5-.5.2-.2.3-.5.2-.7 0-.1-.1-.1-.3-.2Z"/></svg>
+    </span>
+    <span>
+      <span class="viber__l">Замовити у Viber</span><br>
+      <span class="viber__n">+38 (067) 732-11-63</span>
+    </span>
+  </a>
+
+  <!-- СОЦМЕРЕЖІ -->
+  <a class="lnk reveal" data-link="ig" href="#" target="_blank" rel="noopener">
+    <span class="lnk__ic ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+    <span><span class="lnk__t">Instagram</span><br><span class="lnk__h">Огляди, новинки, відгуки</span></span>
+    <svg class="lnk__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>
+  <a class="lnk reveal" data-link="tt" href="#" target="_blank" rel="noopener">
+    <span class="lnk__ic ic-tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v2.6c-1.4.1-2.7-.3-3.9-1v5.9c0 3.4-2.6 5.7-5.8 5.4-2.7-.2-4.7-2.5-4.6-5.2.1-2.6 2.3-4.7 4.9-4.6.3 0 .6 0 .9.1v2.8c-.3-.1-.6-.2-1-.2-1.2 0-2.1 1-2 2.2 0 1.1 1 2 2.1 2 1.2 0 2.1-.9 2.1-2.1V3h3.5Z"/></svg></span>
+    <span><span class="lnk__t">TikTok</span><br><span class="lnk__h">Відео-огляди парасольок</span></span>
+    <svg class="lnk__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>
+
+  <!-- КАТАЛОГ -->
+  <section class="catalog">
+    <div class="catalog__head reveal">
+      <p class="kicker center">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0c-2-1.2-3.5 0-4.5.8C15.5 11.2 14 12 12 12s-3.5-.8-4.5-1.2C6.5 12 5 11.2 3 12Z"/><path d="M12 4v8" stroke="currentColor" stroke-width="1.6"/></svg>
+        Каталог
+      </p>
+      <h2 class="catalog__title">Обери <i>свою</i> парасольку</h2>
+    </div>
+
+    <!-- ЖІНОЧІ -->
+    <div class="cat reveal">
+      <h3 class="cat__title"><span class="rule"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0 1 18 0c-2-1.2-3.5 0-4.5.8C15.5 11.2 14 12 12 12s-3.5-.8-4.5-1.2C6.5 12 5 11.2 3 12Z"/></svg>
+        Жіночі <span class="rule"></span></h3>
+      <div class="grid2">
+        <a class="type" data-link="w_auto" href="#"><b>Повністю автоматичні</b><span>відкр./закр. однією кнопкою</span><span class="go">↗</span></a>
+        <a class="type" data-link="w_semi" href="#"><b>Напівавтоматичні</b><span>авто-відкриття</span><span class="go">↗</span></a>
+        <a class="type" data-link="w_mech" href="#"><b>Механічні</b><span>класика</span><span class="go">↗</span></a>
+        <a class="type" data-link="w_cane" href="#"><b>Трость</b><span>довга ручка</span><span class="go">↗</span></a>
+      </div>
+    </div>
+
+    <!-- ЧОЛОВІЧІ -->
+    <div class="cat reveal">
+      <h3 class="cat__title"><span class="rule"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0 1 18 0c-2-1.2-3.5 0-4.5.8C15.5 11.2 14 12 12 12s-3.5-.8-4.5-1.2C6.5 12 5 11.2 3 12Z"/></svg>
+        Чоловічі <span class="rule"></span></h3>
+      <div class="grid2">
+        <a class="type" data-link="m_auto" href="#"><b>Повністю автоматичні</b><span>відкр./закр. однією кнопкою</span><span class="go">↗</span></a>
+        <a class="type" data-link="m_semi" href="#"><b>Напівавтоматичні</b><span>авто-відкриття</span><span class="go">↗</span></a>
+        <a class="type" data-link="m_mech" href="#"><b>Механічні</b><span>класика</span><span class="go">↗</span></a>
+        <a class="type" data-link="m_cane" href="#"><b>Трость</b><span>довга ручка</span><span class="go">↗</span></a>
+      </div>
+    </div>
+
+    <!-- ПІДЛІТКОВІ -->
+    <div class="cat reveal">
+      <h3 class="cat__title"><span class="rule"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0 1 18 0c-2-1.2-3.5 0-4.5.8C15.5 11.2 14 12 12 12s-3.5-.8-4.5-1.2C6.5 12 5 11.2 3 12Z"/></svg>
+        Підліткові <span class="rule"></span></h3>
+      <div class="grid2">
+        <a class="type" data-link="t_auto" href="#"><b>Повністю автоматичні</b><span>відкр./закр. однією кнопкою</span><span class="go">↗</span></a>
+        <a class="type" data-link="t_semi" href="#"><b>Напівавтоматичні</b><span>авто-відкриття</span><span class="go">↗</span></a>
+        <a class="type" data-link="t_mech" href="#"><b>Механічні</b><span>класика</span><span class="go">↗</span></a>
+        <a class="type" data-link="t_cane" href="#"><b>Трость</b><span>довга ручка</span><span class="go">↗</span></a>
+      </div>
+    </div>
+
+    <!-- ДИТЯЧІ -->
+    <div class="cat reveal">
+      <h3 class="cat__title"><span class="rule"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0 1 18 0c-2-1.2-3.5 0-4.5.8C15.5 11.2 14 12 12 12s-3.5-.8-4.5-1.2C6.5 12 5 11.2 3 12Z"/></svg>
+        Дитячі <span class="rule"></span></h3>
+      <div class="grid2">
+        <a class="type" data-link="k_auto" href="#"><b>Повністю автоматичні</b><span>відкр./закр. однією кнопкою</span><span class="go">↗</span></a>
+        <a class="type" data-link="k_semi" href="#"><b>Напівавтоматичні</b><span>авто-відкриття</span><span class="go">↗</span></a>
+        <a class="type" data-link="k_mech" href="#"><b>Механічні</b><span>класика</span><span class="go">↗</span></a>
+        <a class="type" data-link="k_cane" href="#"><b>Трость</b><span>довга ручка</span><span class="go">↗</span></a>
+      </div>
+    </div>
+
+    <!-- ПРЕЗИДЕНТСЬКІ -->
+    <a class="president reveal" data-link="president" href="#">
+      <span class="crown">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 4 5-7 5 7 4-4-1.5 11h-15L3 8Z"/></svg>
+      </span>
+      <span><b>Президентські</b><span>сімейні</span></span>
+      <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </section>
+
+  <!-- ОПЛАТА -->
+  <details class="acc reveal">
+    <summary>
+      <span class="acc__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+      Оплата — реквізити
+      <svg class="acc__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc__body">
+      <div class="receipt">
+        <div class="r-row"><span class="r-k">Отримувач</span><span class="r-v">ФОП Кратасюк&nbsp;О.&nbsp;В.</span></div>
+        <div class="r-row">
+          <span class="r-k">IBAN · ПриватБанк</span>
+          <span class="r-v mono">UA843052990000026006036003142</span>
+        </div>
+        <div class="r-row"><span class="r-k">ІПН / ЄДРПОУ</span><span class="r-v mono">3007406758</span></div>
+        <div class="r-row"><span class="r-k">Банк</span><span class="r-v">ПриватБанк</span></div>
+        <div class="r-row"><span class="r-k">Призначення</span><span class="r-v">Оплата за товар</span></div>
+      </div>
+      <button class="copy" data-copy="UA843052990000026006036003142" data-label="IBAN">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Копіювати IBAN
+      </button>
+      &nbsp;
+      <button class="copy" data-copy="3007406758" data-label="ІПН/ЄДРПОУ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Копіювати ЄДРПОУ
+      </button>
+      <p class="note">⚠️ У призначенні платежу обов'язково вкажи коментар: <b>«Оплата за товар»</b>.</p>
+    </div>
+  </details>
+
+  <!-- ДОСТАВКА -->
+  <details class="acc reveal">
+    <summary>
+      <span class="acc__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+      Оплата та доставка
+      <svg class="acc__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc__body">
+      <h4>Варіанти оплати</h4>
+      <ul>
+        <li>Повна оплата товару (100%)</li>
+        <li>Передоплата 150&nbsp;грн</li>
+      </ul>
+      <p class="note">При частковій оплаті покупець при отриманні сплачує % від суми за переказ коштів відповідно до тарифів перевізника.</p>
+      <h4>Відправлення по всій Україні</h4>
+      <ul>
+        <li>Нова Пошта</li>
+        <li>Укрпошта</li>
+        <li>Meest Пошта <span class="lnk__h">(тільки після 100% оплати)</span></li>
+        <li>У відділення Rozetka <span class="lnk__h">(доставку оплачує покупець)</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ПОВЕРНЕННЯ -->
+  <details class="acc reveal">
+    <summary>
+      <span class="acc__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7L3 9"/></svg></span>
+      Обмін та повернення
+      <svg class="acc__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc__body">
+      <p>Можливе <b>протягом 14 днів</b> після отримання товару.</p>
+      <ul>
+        <li>Гарантія 14 днів</li>
+        <li>Витрати на зворотну доставку — за рахунок покупця</li>
+        <li>Товар має зберігати товарний вигляд</li>
+      </ul>
+      <h4>Товар приймається, якщо:</h4>
+      <ul>
+        <li class="ok">не був у використанні</li>
+        <li class="ok">без слідів носіння, прання, сторонніх запахів і подряпин</li>
+        <li class="ok">наявні чек, бірки та упаковка (за наявності)</li>
+        <li class="ok">без пошкоджень: затяжок, плям, розривів тощо</li>
+      </ul>
+      <p class="note no">✕ Якщо товар не відповідає цим умовам — обміну та поверненню не підлягає.</p>
+    </div>
+  </details>
+
+  <footer class="footer reveal">
+    <div class="brand">Zontkov<span class="dot" style="color:var(--accent)">.</span></div>
+    <p>Парасольки для всієї родини · Доставка по Україні 🇺🇦</p>
+    <p>© <span id="yr">2026</span> Zontkov</p>
+  </footer>
+</main>
+
+<!-- липка панель -->
+<div class="dock">
+  <a class="d-pay" data-link="pay" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+    Оплата
+  </a>
+  <a class="d-vib" href="viber://chat?number=%2B380677321163">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.8 2 3 5.3 3 9.8c0 2 .9 3.9 2.5 5.3l-.8 3.6 3.6-1.3c1.1.4 2.4.6 3.7.6 5.2 0 9-3.3 9-7.8S17.2 2 12 2Z"/></svg>
+    Viber
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 1) ПОСИЛАННЯ — встав свої URL тут ===== */
+// Спільне посилання каталогу — наразі веде на закритий Telegram-канал (як у beacons).
+// Бажано згодом замінити кожну категорію на окреме посилання.
+const CATALOG = "https://t.me/c/3448017676/9";
+const LINKS = {
+  pay:        "https://secure.wayforpay.com/button/b3d6540d17b3a",  // WayForPay
+  ig:         "https://www.instagram.com/zontkov",
+  tt:         "https://www.tiktok.com/@zontkov",
+  // Жіночі
+  w_auto:CATALOG, w_semi:CATALOG, w_mech:CATALOG, w_cane:CATALOG,
+  // Чоловічі
+  m_auto:CATALOG, m_semi:CATALOG, m_mech:CATALOG, m_cane:CATALOG,
+  // Підліткові
+  t_auto:CATALOG, t_semi:CATALOG, t_mech:CATALOG, t_cane:CATALOG,
+  // Дитячі
+  k_auto:CATALOG, k_semi:CATALOG, k_mech:CATALOG, k_cane:CATALOG,
+  // Президентські
+  president:CATALOG
+};
+document.querySelectorAll("[data-link]").forEach(el=>{
+  const u = LINKS[el.dataset.link];
+  if(u) el.setAttribute("href", u);
+});
+
+/* ===== 2) Дощ ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rain = document.querySelector(".rain");
+if(rain && !reduce){
+  let s="";
+  for(let i=0;i<54;i++){
+    const left=Math.random()*100;
+    const dur=(0.6+Math.random()*0.9).toFixed(2);
+    const delay=(Math.random()*5).toFixed(2);
+    const h=(38+Math.random()*64).toFixed(0);
+    const o=(0.05+Math.random()*0.13).toFixed(2);
+    s+=`<span style="left:${left}%;height:${h}px;opacity:${o};animation-duration:${dur}s;animation-delay:-${delay}s"></span>`;
+  }
+  rain.innerHTML=s;
+}
+
+/* ===== 3) Поява блоків при скролі ===== */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i,6)*55)+"ms";
+  io.observe(el);
+});
+/* Запобіжник: гарантовано показати весь контент, навіть якщо Observer не спрацював
+   (фонова вкладка, prerender, окремі браузери). Контент ніколи не лишиться невидимим. */
+function revealAll(){ document.querySelectorAll(".reveal:not(.in)").forEach(e=>e.classList.add("in")); }
+window.addEventListener("load",()=>setTimeout(revealAll,1200));
+setTimeout(revealAll,2400);
+
+/* ===== 4) Копіювання реквізитів ===== */
+const toast=document.getElementById("toast");
+let tT;
+function showToast(msg){
+  toast.textContent=msg; toast.classList.add("show");
+  clearTimeout(tT); tT=setTimeout(()=>toast.classList.remove("show"),1900);
+}
+document.querySelectorAll(".copy").forEach(b=>{
+  b.addEventListener("click",async()=>{
+    const txt=b.dataset.copy, label=b.dataset.label||"";
+    try{
+      await navigator.clipboard.writeText(txt);
+      showToast("Скопійовано: "+label);
+    }catch(_){
+      const t=document.createElement("textarea");
+      t.value=txt; document.body.appendChild(t); t.select();
+      try{document.execCommand("copy"); showToast("Скопійовано: "+label);}
+      catch(e){showToast("Не вдалося скопіювати");}
+      t.remove();
+    }
+  });
+});
+
+/* ===== 5) Закриття підказки (запам'ятовуємо) ===== */
+const hint=document.getElementById("hint");
+try{ if(localStorage.getItem("zk_hint")==="0") hint.remove(); }catch(_){}
+document.getElementById("hintX")?.addEventListener("click",()=>{
+  hint.style.display="none";
+  try{ localStorage.setItem("zk_hint","0"); }catch(_){}
+});
+
+/* рік у футері */
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
